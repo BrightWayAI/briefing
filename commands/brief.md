@@ -260,7 +260,7 @@ Load `references/brief-artifact-template.html` (v2 layout). Substitute these tok
 
 **Header / meta**
 - `{{DATE_LONG}}` = e.g. "Tuesday, June 9". `{{DATE_ISO}}` = `<today_local>` (drives `LS_KEY = brief-<today_local>`).
-- `{{HEADER_BADGE}}` = one-line day descriptor (e.g. "Light calendar · ship the B&S plan").
+- `{{HEADER_BADGE}}` = one-line day descriptor (e.g. "Light calendar · ship the Acme plan").
 - `{{FOOTER_NOTE}}` = e.g. "Run /brief to refresh · /process-brief to act on annotations · actions feed /end-day".
 - `{{META_DESCRIPTION}}` = one-line artifact description. `{{META_MCP_TOOLS}}` / `{{META_MCP_SERVERS}}` = JSON arrays listing exactly the tools the HTML actually calls: `["<FS_WRITE_TOOL>"]` + its server name when Step 3.0 resolved one, else `[]` / `[]`. (The meta block only drives re-grant prompts on share/import — the live allowlist is the `mcp_tools` param from Step 3.0.) In Claude Code, drop the whole `<script id="cowork-artifact-meta">` block.
 - `{{FS_WRITE_TOOL}}` / `{{STATE_MIRROR_PATH}}` = from Step 3.0.

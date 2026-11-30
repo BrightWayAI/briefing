@@ -4,6 +4,12 @@ All notable changes to daily-brief are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match `plugin.json`.
 
+## [0.12.10] — Remove remaining real names from examples (2026-11-30)
+
+### Fixed
+- `/process-brief` examples and the brief template's delegate placeholder named a real contact, client and vendor. Replaced with fictional ones.
+- The delegate action no longer hardcodes one person as the default delegatee: it uses the default delegatee in `briefing.user-context.md` when one is set, otherwise asks.
+
 ## [0.12.9] — README refresh (2026-11-17)
 
 ### Changed

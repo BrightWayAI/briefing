@@ -137,7 +137,7 @@ Walk `state.tasks`. Route by `action`:
 
 **`done`** — verify the task still exists in CRM (read it back via the HubSpot MCP); if already `COMPLETED`, no-op (idempotent); else queue `status: COMPLETED` + `completion_date: today_local` via `manage_crm_objects` (or `update_records_for_table` for non-HubSpot CRMs).
 
-**`delegate`** (`detail` = delegatee, default Erica) — queue: reassign the source task's owner to the delegatee if the CRM supports it, OR create a new CRM task for the delegatee mirroring the original, due `today_local`. Note the delegation in the run summary.
+**`delegate`** (`detail` = delegatee; if blank, use the default delegatee in `briefing.user-context.md` when one is set, otherwise ask) — queue: reassign the source task's owner to the delegatee if the CRM supports it, OR create a new CRM task for the delegatee mirroring the original, due `today_local`. Note the delegation in the run summary.
 
 **`skip`** (`detail` = snooze duration, `return_on` = the computed absolute date) — queue a due-date push on the source task to `return_on` (same path as `reschedule_task`). This is the intra-day version; `/listen` Step 1.5 separately writes the snooze ledger entry and increments the per-task skip counter for the repeat-ignore rule.
 
@@ -147,8 +147,8 @@ Batch all CRM intents and present one confirmation table before writing:
 
 ```
 From today's brief task actions:
-  · "Deliver B&S plan" (task-123) → mark COMPLETED
-  · "CBM admin" (task-456) → delegate to Erica (create her task)
+  · "Deliver Acme plan" (task-123) → mark COMPLETED
+  · "Bookkeeping admin" (task-456) → delegate to Sam (create their task)
   · "Northwind reply" (task-789) → skip 3d (push due date)
 
 [Y]es to all · [N]o to all · [E]dit (toggle per row)
